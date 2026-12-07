@@ -27,6 +27,12 @@ Complements the [compliant_controllers](https://github.com/smihael/compliant_con
   - torques_ff: float64[] — optional feedforward joint torques (size = DOF)
   - mode: uint8 — control mode flag
 
+## Actions
+
+- `CMove.action` sends a stamped Cartesian target pose and duration. Feedback
+  contains the measured pose and reference progress. The result contains the
+  final measured pose and a status message.
+
 ## Build
 From your workspace root:
 

@@ -1,0 +1,13 @@
+# Target pose of the configured control frame.
+# An empty frame or the model root denotes an absolute pose.
+# The configured control frame denotes a displacement relative to the start pose.
+geometry_msgs/PoseStamped target
+# Duration in seconds. Zero selects a duration from Cartesian and joint speed limits.
+float64 duration
+---
+geometry_msgs/PoseStamped final_pose
+string message
+---
+geometry_msgs/PoseStamped current_pose
+# Reference trajectory progress in [0, 1]. The action remains active while settling.
+float64 progress
