@@ -1,0 +1,33 @@
+# Read-only. Optional model description; no controller or hardware side effects.
+bool include_robot_description
+---
+bool available
+string message
+builtin_interfaces/Time sample_stamp
+uint8 sample_clock_type
+uint64 sequence
+float64 step_period
+bool age_valid
+float64 sample_age
+uint8 lifecycle_state_id
+string lifecycle_state_label
+string implementation
+string implementation_library
+rcl_interfaces/Parameter[] implementation_parameters
+string reference_frame
+string control_frame
+string compliance_frame
+bool compliance_frame_enabled
+geometry_msgs/Transform control_to_compliance
+string robot_description
+
+# Effective step inputs. Headers use the sample time, not the publication time.
+# Cartesian wrench_ff holds the effective wrench. Unused fields stay at defaults.
+compliant_controllers_msgs/CartesianCommand cartesian_command
+compliant_controllers_msgs/JointCommand joint_command
+# Full row-major 6x6 gains, including translation-rotation coupling.
+float64[36] stiffness
+float64[36] damping
+sensor_msgs/JointState joint_state
+# Measured control frame pose in reference_frame.
+geometry_msgs/Pose pose
