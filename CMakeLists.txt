@@ -6,7 +6,9 @@ find_package(action_msgs REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
+find_package(sensor_msgs REQUIRED)
 find_package(builtin_interfaces REQUIRED)
+find_package(rcl_interfaces REQUIRED)
 
 set(msg_files
   "msg/CartesianCommand.msg"
@@ -16,8 +18,9 @@ set(msg_files
 rosidl_generate_interfaces(${PROJECT_NAME}
   ${msg_files}
   "srv/SetPayload.srv"
+  "srv/GetControllerState.srv"
   "action/CMove.action"
-  DEPENDENCIES action_msgs geometry_msgs std_msgs builtin_interfaces
+  DEPENDENCIES action_msgs geometry_msgs std_msgs sensor_msgs builtin_interfaces rcl_interfaces
 )
 
 ament_export_dependencies(rosidl_default_runtime)
