@@ -1,0 +1,12 @@
+# Select a spring point and gain axes on the active Cartesian impedance controller.
+# frame_id must be rigidly attached to the control frame (URDF or static TF).
+string frame_id
+# Pose of the compliance frame expressed in frame_id, in metres and xyzw.
+# No TF entry is required for the offset point.
+geometry_msgs/Transform offset
+# Restore the configured compliance_frame. Other request fields are ignored.
+bool reset
+---
+# Accepted for the next controller update. Check GetControllerState for readback.
+bool success
+string message

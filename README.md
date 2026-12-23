@@ -27,6 +27,14 @@ Complements the [compliant_controllers](https://github.com/smihael/compliant_con
   - torques_ff: float64[] — optional feedforward joint torques (size = DOF)
   - mode: uint8 — control mode flag
 
+## Compliance frame service
+
+`SetComplianceFrame.srv` selects a spring point and gain axes relative to a
+rigid reference frame. The controller composes the transform from its control
+frame to `frame_id` with `offset` (metres, unit quaternion). Set `reset` to
+restore the configured frame. Check `GetControllerState.control_to_compliance`
+for the effective transform after the next controller update.
+
 ## Actions
 
 - `CMove.action` sends a stamped Cartesian target pose and duration. Feedback

@@ -18,6 +18,7 @@ set(msg_files
 rosidl_generate_interfaces(${PROJECT_NAME}
   ${msg_files}
   "srv/SetPayload.srv"
+  "srv/SetComplianceFrame.srv"
   "srv/GetControllerState.srv"
   "action/CMove.action"
   DEPENDENCIES action_msgs geometry_msgs std_msgs sensor_msgs builtin_interfaces rcl_interfaces
